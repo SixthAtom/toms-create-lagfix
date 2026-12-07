@@ -1,0 +1,49 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/SixthAtom/toms-create-lagfix/issues"
+
+[[mods]]
+modId="toms_create_lagfix"
+version="1.0.0"
+displayName="Tom's & Create LagFix"
+displayURL="https://github.com/SixthAtom/toms-create-lagfix"
+logoFile="icon.png"
+authors="SixthAtom"
+description='''
+Server-side (optional on client) performance optimization mod for Minecraft 1.20.1 Forge that fixes severe TPS lag when combining Tom's Simple Storage with Create (Chutes, Smart Chutes, Funnels, Packagers, Level Emitters, and Storage Terminals).
+
+- Skips filter checks on empty slots in FilteredInventoryHandler
+- Adds an O(1) sequential chest cache + O(log N) binary search to MultiItemHandler
+- Time-slices Create ItemHelper.extract scans across ticks with slot bookmarking and exponential backoff + jitter
+- Staggers Tom's Storage Level Emitters across ticks
+- Throttles Storage Terminals while preserving Wireless Terminal beacon range detection
+'''
+
+[[dependencies.toms_create_lagfix]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.toms_create_lagfix]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.toms_create_lagfix]]
+    modId="toms_storage"
+    mandatory=false
+    versionRange="[1.5,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.toms_create_lagfix]]
+    modId="create"
+    mandatory=false
+    versionRange="[0.5.1,)"
+    ordering="AFTER"
+    side="BOTH"
